@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>豆包导演</title>
+  <defs>
+    <linearGradient id="dd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#dd-bg)"/>
+  <!-- 场记板拍板（斜条纹） -->
+  <g transform="rotate(-10 32 24)">
+    <rect x="12" y="18" width="40" height="11" rx="3" fill="#ffffff"/>
+    <path d="M16 18h5l4 11h-5zM26 18h5l4 11h-5zM36 18h5l4 11h-5z" fill="#1d4ed8"/>
+  </g>
+  <!-- 板身 + 播放键 -->
+  <rect x="13" y="30" width="38" height="23" rx="4" fill="#ffffff"/>
+  <path d="M29 36l11 6-11 6z" fill="#1d4ed8"/>
+  <!-- 星光 -->
+  <path d="M49 12l1.5 3.4 3.4 1.5-3.4 1.5-1.5 3.4-1.5-3.4-3.4-1.5 3.4-1.5z" fill="#fde68a"/>
+</svg>

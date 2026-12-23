@@ -1,0 +1,48 @@
+{
+  "name": "dsh-doubao-director",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "豆包导演：doubao_draw（豆包 CDP 生图，用户点名才用；抓 cgen 原图）+ doubao_make_video（豆包 CDP 视频为主，WorkBuddy 兜底）。日常生图默认走生图工作室，视频为重头戏。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "doubao",
+    "cdp",
+    "image-generation",
+    "video-generation"
+  ],
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/smoke.mjs && node tests/smoke-stage1.mjs && node tests/smoke-stage2.mjs && node tests/smoke-stage3.mjs && node tests/smoke-stage4.mjs && node tests/smoke-stage5.mjs && node tests/smoke-stage8.mjs && node tests/smoke-client.mjs && node tests/smoke-aspect.mjs && node tests/smoke-anchor.mjs && node tests/smoke-ui.mjs",
+    "check": "node --check lib/store.js && node --check lib/index.js && node --check lib/client.js"
+  }
+}
