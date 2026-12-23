@@ -7,11 +7,15 @@ import path from 'node:path'
 const tmp = mkdtempSync(path.join(os.tmpdir(), 'dd-ui-'))
 process.env.DSH_HOME = tmp
 const store = await import('../lib/store.js')
+store.ensureDirs()
 const runtime = await import('../lib/runtime.js')
 const http = await import('../lib/http.js')
 
-// 1) 输出目录可配置 + 立即建目录
+// 1) 输出目录可配置 + 立即建目录 + images/videos 分目录
 assert.equal(store.outputsRoot(), path.join(tmp, 'doubao-director', 'outputs'))
+assert.equal(store.outputsImageRoot(), path.join(tmp, 'doubao-director', 'outputs', 'images'))
+assert.equal(store.outputsVideoRoot(), path.join(tmp, 'doubao-director', 'outputs', 'videos'))
+assert.ok(existsSync(store.outputsImageRoot()) && existsSync(store.outputsVideoRoot()), 'images/videos 分目录已建好')
 const custom = path.join(tmp, 'my-outputs')
 store.updateConfig({ outputsDir: custom })
 assert.equal(store.outputsRoot(), custom)
@@ -65,8 +69,18 @@ function call(method, urlPath, body) {
 store.updateConfig({ outputsDir: custom })
 const okName = 'test.png'
 writeFileSync(path.join(custom, okName), 'hello')
+mkdirSync(path.join(custom, 'images'), { recursive: true })
+mkdirSync(path.join(custom, 'videos'), { recursive: true })
+writeFileSync(path.join(custom, 'images', 'img-a.png'), 'img')
+writeFileSync(path.join(custom, 'videos', 'vid-a.mp4'), 'vid')
 let r = await call('GET', '/api/doubao-director/file?name=' + okName)
-assert.equal(r.status, 200)
+assert.equal(r.status, 200, '历史根目录文件兼容')
+r = await call('GET', '/api/doubao-director/file?name=images/img-a.png')
+assert.equal(r.status, 200, 'images 分目录可读')
+r = await call('GET', '/api/doubao-director/file?name=videos/vid-a.mp4')
+assert.equal(r.status, 200, 'videos 分目录可读')
+r = await call('GET', '/api/doubao-director/file?name=images/../evil.png')
+assert.equal(r.status, 404, '分目录穿越拒绝')
 const evil = path.join(custom, 'evil.png')
 try { symlinkSync(path.join(tmp, 'outside.png'), evil) } catch {}
 r = await call('GET', '/api/doubao-director/file?name=evil.png')

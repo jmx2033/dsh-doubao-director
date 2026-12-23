@@ -1,6 +1,6 @@
 {
   "name": "dsh-doubao-director",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "豆包导演：doubao_draw（豆包 CDP 生图，用户点名才用；抓 cgen 原图）+ doubao_make_video（豆包 CDP 视频为主，WorkBuddy 兜底）。日常生图默认走生图工作室，视频为重头戏。",
