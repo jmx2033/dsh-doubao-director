@@ -22,8 +22,12 @@ const ctx = {
   logger: () => ({ info() {}, warn() {}, error() {} }),
 }
 
-const { apply, name, inject } = await import('../lib/index.js')
+const { apply, name, inject, shouldFallback } = await import('../lib/index.js')
 apply(ctx)
+const fbCfg = { fallbackEnabled: true, workbuddyKey: 'test-key' }
+assert.equal(shouldFallback({ ok: false, message: 'CDP 连接失败' }, fbCfg), true, 'CDP 失败允许兜底')
+assert.equal(shouldFallback({ ok: false, message: '请先开通订阅后再重新发起' }, fbCfg), false, '订阅限制不烧兜底预算')
+assert.equal(shouldFallback({ ok: false, message: '当前免费体验套餐不支持视频创作' }, fbCfg), false, '套餐限制不烧兜底预算')
 
 assert.equal(name, 'doubao-director')
 assert.ok(inject.includes('tools'))
