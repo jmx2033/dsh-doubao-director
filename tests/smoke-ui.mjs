@@ -127,7 +127,21 @@ assert.ok(vsrc.includes('等待 18s') && vsrc.includes("includes(path.basename(S
 const psrc = (await import('node:fs')).readFileSync('lib/prompt.js', 'utf8')
 assert.ok(psrc.includes('preview200(directorStyleText'), '系统提示风格摘要')
 const hsrc = (await import('node:fs')).readFileSync('lib/http.js', 'utf8')
-assert.ok(hsrc.includes("route === '/library/cover'") && hsrc.includes('outputsRoot: outputsRoot()'), '/library/cover 与 outputsRoot')
+assert.ok(hsrc.includes("route === '/library/cover'") && hsrc.includes('outputsRoot: outputsRoot()') && hsrc.includes('/library/image/delete'), '/library/cover、image/delete 与 outputsRoot')
+assert.ok(src.includes('function EntryEditor(') && src.includes('编辑「'), '导入后条目编辑页')
+assert.ok(src.includes('上传未确认|缩略图|上传入口'), '上传入口错误分类')
+// 参考库条目目录 symlink 防护
+const lsrc = (await import('node:fs')).readFileSync('lib/library.js', 'utf8')
+assert.ok(lsrc.includes('isSymbolicLink()') && lsrc.includes('realpathSync(dir)'), 'entryDir symlink 防护')
+const outside = path.join(tmp, 'outside-dir')
+mkdirSync(outside, { recursive: true })
+const catDir = path.join(store.directorRoot(), 'library', 'characters')
+mkdirSync(catDir, { recursive: true })
+try { symlinkSync(outside, path.join(catDir, 'evil-link'), 'junction') } catch {}
+const libmod = await import('../lib/library.js')
+const ids = libmod.scanAll().characters.map((e) => e.id)
+assert.ok(!ids.includes('evil-link'), 'scanAll 忽略 symlink 目录')
+assert.throws(() => libmod.entryDir('characters', 'evil-link'), /符号链接/, 'entryDir 拒绝 symlink 目录')
 
 rmSync(tmp, { recursive: true, force: true })
 console.log('UI/目录/归属回归通过：输出目录可配置、owned 持久化与闲置关闭、/open /file 安全、网格卡片与三按钮')
