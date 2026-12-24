@@ -4,6 +4,9 @@ title: 迈克尔·曼导演风格 Skill
 description: 用于学习并转化迈克尔·曼式的都市夜景冷光场、职业能力叙事、城市里的地平线构图、高感数码蓝和程序化精确。请用于原创创作，不要复制其具体镜头、台词、角色或受版权保护的表达。
 ---
 
+> 外部参考说明：本 Skill 中指向 assets/、references/ 或 ../ 的路径属于上游导演体系的配套资料，本插件安装时不会随附；**这些外部链接一律可选，缺失不影响执行**，按本文件正文规则与同目录 skills/director_styles/ 实存模块工作即可。
+
+
 # 迈克尔·曼导演风格 Skill
 
 Load this file when 用户点名「迈克尔·曼 / Michael Mann 风格」，或当场景需要真实市政光源的都市夜、沉默的专业者、城市尺度的孤独，以及把工作流程本身拍成戏。
@@ -156,16 +159,25 @@ negative_prompt_adds: ["fog", "volumetric light beams", "rain-slick streets", "u
 输出：分镜表（编号 / 时长 / 景别 / 焦段 / 机位距离 / 运动 / 光源名单 / 色温对抗 / 连续性锚点）
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked wide, 25mm equivalent, camera at eye level with the lens axis level, positioned about <15> metres from the subject; the city skyline sits at eye level behind him and the standing figure is only about an eighth of the frame height. Night. Light comes only from real municipal sources: <sodium street lamps camera-left, warm orange>, <mercury-vapour parking lights camera-right, blue-green>, <white LED office floors in the far background>. Mixed colour temperature within the single frame — do not unify the white balance. The subject's face sits about two stops under the practicals and is partly unreadable; shadows are genuinely black with visible sensor noise in them. He performs one procedural action: <checks the time / seats the connector / closes the case>, precisely, without hesitation, then holds still. In the background, traffic moves continuously on an elevated road. Pavement is dry. Keep the same coat, equipment, skyline and the sodium-and-mercury palette. Avoid: fog, volumetric light beams, rain-slick streets, unified colour grade, lens flare, warm cozy lighting, background crowds, slow motion.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定凝视 / 沿玻璃幕墙恒速横移 / 远距跟随行走】，速度按可见位移描述，不写毫米焦段、光圈或画幅；禁止升降揭示、环绕、斜角与无人机英雄镜头；景深用前景虚化与焦点落点表达，不写光圈值。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-Night exterior, 25mm-equivalent wide, camera at eye level, lens axis level, subject about 20 metres away, the standing figure only about a tenth of the frame height. A city skyline runs across the frame at eye height behind him; large negative space to one side. Lighting comes only from real municipal sources, mixed within one frame: sodium street lamps casting warm orange from the left, mercury-vapour lights casting blue-green from the right, white LED office windows in the far background, one red taillight. High contrast, ratio about 8:1, the face one and a half to two stops under the brightest practicals and partly unreadable; the shadows are true black with visible high-ISO chroma noise, not lifted. Dry pavement, no fog, no beams, no rain. Palette sodium amber, mercury blue-green, LED cyan-white, black, with taillight red as the only accent. Mid saturation, high contrast. 2.39:1. No text, no watermark, no lens flare, no volumetric light, no crowd, no unified colour grade.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example

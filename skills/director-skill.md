@@ -19,6 +19,11 @@ metadata:
   author: "wangzhang-wu"
 ---
 
+> 外部参考说明：本 Skill 中指向 assets/、references/ 或 ../ 的路径属于上游导演体系的配套资料，本插件安装时不会随附；**这些外部链接一律可选，缺失不影响执行**，按本文件正文规则与同目录 skills/director_styles/ 实存模块工作即可。
+>
+> 本机实现范围与键名对照：本文保留上游 20 位导演的方法索引，其中 10 位有本机模块（spielberg、kubrick、wong_kar_wai、nolan、tarkovsky、villaeneuve、fincher、zhang_yimou、tian_xiaohsien、mike_mann），其余 10 位按本文件的通用导演方法执行；另附 1 个本机新增的 `shinkai_film` 模块（不在上游 20 人名单内），故工具共 11 个模块。上游拼写 `villeneuve` 对应本机工具键 `villaeneuve`，`hou_hsiao_hsien` 对应 `tian_xiaohsien`、`michael_mann` 对应 `mike_mann`，调用时请使用本机键名。
+
+
 # Cinematic Director Skill
 
 ## Operating stance
@@ -53,7 +58,7 @@ Load *parts* of files, not whole files. The four largest references — `failure
 | Visual treatment, director's book, "set the rules" | C | `assets/director-book-template.md`, `references/lighting-and-color.md`, `references/genre-playbooks.md` |
 | Staging, blocking, "where do they stand", "block this two-hander" | D | `references/blocking-and-staging.md`, `assets/shot-plan-template.md` |
 | Shot list, storyboard plan, shooting table | D | `assets/shot-plan-template.md`, `references/cinematic-language.md`, `references/blocking-and-staging.md`, `references/production-workflow.md` — the last for the difficulty rubric the Risk column is required to read off |
-| Image/keyframe/storyboard-panel prompts | E | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md`, `assets/qc-checklist.md` — Gate 1 is a hard gate on this step |
+| Image/keyframe/storyboard-panel prompts | E | `assets/keyframe-prompt-template.md`, `references/image-model-adapters.md`, `assets/qc-checklist.md` — Gate 1 applies when these upstream assets are present; otherwise follow this file's in-file rules |
 | Video motion prompts from existing images | F | `assets/video-prompt-template.md`, `references/prompt-lexicon.md`, `references/ai-video-tool-adapters.md` |
 | Recurring characters/locations across shots | G | `references/continuity-bible.md` |
 | Sound design, music, dialogue, voice-over | H | `assets/sound-plan-template.md`, `references/sound-and-dialogue.md` |

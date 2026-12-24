@@ -6,7 +6,7 @@ description: 用于学习并转化《你的名字》《天气之子》《铃芽�
 
 # 新海诚动画电影分镜风格 Skill
 
-Load this file when the user names Makoto Shinkai, or asks for Japanese animated-film storyboarding,your-name / weather-with-you / suzume-style emotional montage, sky-and-light cinematography, or youth-and-distance visual storytelling.
+Load this file when the user names Makoto Shinkai, or asks for Japanese animated-film storyboarding, your-name / weather-with-you / suzume-style emotional montage, sky-and-light cinematography, or youth-and-distance visual storytelling.
 
 ## 一句话镜头 / Lens in one line
 
@@ -96,6 +96,9 @@ editing:
   avg_shot_length_s: "2.5-5"
   transition_bias: [hard cut on music beat, match cut on shared gesture, time-skip same framing different season]
   montage: "A/B 两处空间交叉蒙太奇，动作用呼应对接，接点在动作最高处"
+sound: "主旋律多次变奏再现，环境声做质感底（雨打伞面、电车轨声、蝉鸣、自动门提示音）；对白短而克制，允许被环境声盖掉一半"
+performance: "细微身体反应：抬头看天、指尖停在玻璃上、攥紧袖口、回眸慢半拍、奔跑时鞋底打滑；身体先动、表情后到"
+aspect_bias: "16:9 / 9:16 通吃；天空占上半 40%-60%，竖幅时让云层与光柱沿纵深铺开，人物仍置于下半三分之一"
 ai_video:
   clip_duration_s: "5-10"
   prompt_bias: "先写天空与光从哪来、在哪反射，再写人物抬头/回眸/奔跑的一个动作，最后写镜头怎么运动；空镜与光斑优先于对白。"

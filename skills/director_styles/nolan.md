@@ -151,16 +151,25 @@ negative_prompt_adds: [glowing holographic interface, floating blue data, neon s
 每个镜头只交代一个机制事实。禁止全息 UI、禁止霓虹、禁止慢动作抒情。
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Controlled handheld follow, 21mm equivalent, camera roughly 80cm from the subject at eye level — close enough that the body has mass. One mechanism fact only: the subject <performs one timed action>, and a visible counter, gauge, or indicator changes state during the clip. Camera moves alongside at walking pace, no orbit, no acceleration for effect. Real materials in frame: poured concrete, steel, canvas, wet asphalt. Lighting is naturalistic, key ratio 3:1, from a practical work lamp camera-left and overcast daylight from a high opening; the only warm note is a sodium lamp deep in the background. End on the counter's new value clearly readable. Maintain the concrete-grey and steel-blue low-saturation palette, the same face, jacket, and hardware. Avoid holographic interfaces, floating blue data, neon signage, CGI sheen, slow motion, dreamy diffusion, lens flare.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [一个可见的选择动作或决定性的身体位置]，情绪藏在选择里而非表情里。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-21mm-equivalent frame, eye level, camera close to the subject so the body reads as heavy. A single figure in practical working clothes stands against an oversized real structure of poured concrete and steel; horizon low in the frame so the sky carries weight. A mechanism is readable in the mid-ground — a gauge, a counter, a bolt assembly — with foreground hardware giving depth. Naturalistic light: overcast daylight from a high opening plus one practical work lamp camera-left, key ratio 3:1, no flare. Palette concrete grey, steel blue, black, canvas khaki, with one sodium-amber lamp in the far background; low saturation, mid contrast, fine film grain. 1.90:1. No text, no watermark, no holographic interface, no glowing blue data, no neon, no CGI sheen.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example

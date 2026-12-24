@@ -4,6 +4,9 @@ title: 张艺谋导演风格 Skill
 description: 用于学习并转化张艺谋式的高饱和单色场、群体几何调度、民俗仪式意象和院落景观构图。请用于原创创作，不要复制其具体镜头、台词、角色或受版权保护的表达。
 ---
 
+> 外部参考说明：本 Skill 中指向 assets/、references/ 或 ../ 的路径属于上游导演体系的配套资料，本插件安装时不会随附；**这些外部链接一律可选，缺失不影响执行**，按本文件正文规则与同目录 skills/director_styles/ 实存模块工作即可。
+
+
 # 张艺谋导演风格 Skill
 
 Load this file when 用户点名「张艺谋 / Zhang Yimou 风格」，或当场景需要用一种颜色统治画面、用重复的群体单元构成图形、用民俗仪式承载人物命运。
@@ -156,16 +159,25 @@ negative_prompt_adds: ["desaturated palette", "mixed color temperatures in one f
 输出：分镜表（编号 / 时长 / 景别 / 焦段 / 角度 / 运动 / 队形 / 主色占比 / 连续性锚点）
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked symmetrical wide, 35mm equivalent, camera at eye level, one-point perspective down the centre of the space. The frame is dominated by a single saturated <red> field made of real material — <painted doors / hanging dyed cloth / stacked grain / rows of lanterns> — filling roughly 70% of the image. <N rows by M columns> of identical units are arranged on an even grid; they all perform the same action, <action>, on the same beat, about once every <N> seconds. One figure at <position> does not move with them: <that figure's single action>. Camera performs exactly one constant-speed move: a lateral track of about <0.4> metres per second parallel to the rank, no acceleration, no reframe. Hard directional daylight, 3:1, texture of the material clearly visible, shadows retain hue rather than going black. Keep the single-hue palette, high saturation, the same faces, garments and grid spacing. Avoid: desaturated color, mixed color temperature, neon, handheld shake, lens flare, zippers or printed logos, shallow depth of field.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-Symmetrical one-point-perspective wide frame, 35mm equivalent, camera eye level, dead centre. A single saturated <red> material field — <describe the physical material> — occupies about 70% of the frame and recedes to a vanishing point at frame centre. Repeating identical units on an even grid, evenly spaced, all in the same posture. One element breaks the pattern: <a single white object / a single figure turned the wrong way>, placed <position>. Hard daylight from <direction>, key ratio 3:1, visible weave and grain in the material, shadows coloured not black. Palette: one dominant hue plus skin tone, black hair, and one patch of pure white. High saturation, mid contrast, no colour cast on the highlights. 2.39:1. No text, no watermark, no neon, no fog, no zippers, no printed logos, no shallow depth of field.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example
@@ -176,9 +188,9 @@ Symmetrical one-point-perspective wide frame, 35mm equivalent, camera eye level,
 
 节拍：他沿红色门列走进来 → 停在第七扇门前 → 举手，不敲 → 把白布包放在门槛上 → 沿原路走出画面 → 切一颗 90 度顶俯，红色网格里只剩一个白点。
 
-调度：他是画面里唯一的非红色（深灰外套）。整段没有对白，没有特写；这颗镜头机位全程不动，顶俯是另起的一颗，不靠升降过去。他举手停在门板前约 15 厘米处，停 4 秒，手落下——观众在全景里就能读懂，因为周围没有任何别的东西在动。
+调度：深灰外套的他与白布包是红色网格里仅有的两处破格点。整段没有对白，没有特写；这颗镜头机位全程不动，顶俯是另起的一颗，不靠升降过去。他举手停在门板前约 15 厘米处，停 4 秒，手落下——观众在全景里就能读懂，因为周围没有任何别的东西在动。
 
-单镜规格：全景 / 35mm / 眼平 1.6m / 锁定，单点透视，第七扇门在正中 / 光：下午低角度直射日光，太阳高度约 15–25 度、方位与长廊轴线大致对齐，所以光是沿纵深斜切进来的（正午的高角度太阳只会照亮地面，打不出这条纵深光，别写"正午"）；红漆刷痕和门框木纹都要看得见，暗部由红墙自己反射托起，比 3:1，阴影是暗红不是黑 / 收尾切一颗 90 度顶俯，白布包是红色网格里唯一的破格点。
+单镜规格：全景 / 35mm / 眼平 1.6m / 锁定，单点透视，第七扇门在正中 / 光：下午低角度直射日光，太阳高度约 15–25 度、方位与长廊轴线大致对齐，所以光是沿纵深斜切进来的（正午的高角度太阳只会照亮地面，打不出这条纵深光，别写"正午"）；红漆刷痕和门框木纹都要看得见，暗部由红墙自己反射托起，比 3:1，阴影是暗红不是黑 / 收尾切一颗 90 度顶俯，白布包与深灰外套是红色网格里仅有的两处破格点。
 
 - 弱写法：`red corridor, dramatic Chinese aesthetic, emotional, cinematic`——模型会给你一条打了红灯的普通走廊。
 - 强写法：指定红色由什么材料承担、单元数量与间距、以及唯一那个非红色的东西在哪。
@@ -186,7 +198,7 @@ Symmetrical one-point-perspective wide frame, 35mm equivalent, camera eye level,
 整颗镜头的动作约 16 秒，超过本风格 3–6 秒的单条预算；硬塞进一条只会得到加速和橡皮人。按动作切成三条依次生成——(1) 他走进、停在第七扇门前；(2) 抬手至门前 15 厘米并停住不动；(3) 手落下、放下包裹、离开——用前一条的末帧作为下一条的首帧（工具若提供首帧/尾帧接口，见 [`../ai-video-tool-adapters.md`](../ai-video-tool-adapters.md)）。三条共用同一段描述，只换掉动作句。下面是第 (3) 条：
 
 ```text
-Locked symmetrical wide, 35mm equivalent, camera at eye level, one-point perspective straight down an open-air apartment gallery. Twenty identical doors with identical red-painted frames recede evenly to a vanishing point at frame centre; the red occupies about 70% of the image. A person in a dark grey coat — the only non-red element — stands at the seventh door with one hand already raised, the knuckles about fifteen centimetres from the door, a white cloth-wrapped bundle in the other hand. The raised hand lowers, he crouches, sets the white bundle on the doorsill, stands, and walks back toward camera and out past it. The camera does not move and does not reframe; it ends holding on the empty red gallery with the single white bundle at the seventh door. Hard low afternoon sunlight running down the length of the gallery, the sun roughly aligned with the corridor axis and low behind camera, 3:1 with the shadow side lifted by bounce off the red walls; brush marks in the red paint and wood grain clearly visible, shadows dark red rather than black. Keep the same coat, bundle, door spacing and saturated single-hue palette. Avoid: desaturated color, mixed color temperature, neon, handheld shake, lens flare, other people, text, watermark, shallow depth of field.
+Locked symmetrical wide, 35mm equivalent, camera at eye level, one-point perspective straight down an open-air apartment gallery. Twenty identical doors with identical red-painted frames recede evenly to a vanishing point at frame centre; the red occupies about 70% of the image. A person in a dark grey coat holding a white cloth-wrapped bundle — the only two non-red accents in the red grid — stands at the seventh door with one hand already raised, the knuckles about fifteen centimetres from the door, a white cloth-wrapped bundle in the other hand. The raised hand lowers, he crouches, sets the white bundle on the doorsill, stands, and walks back toward camera and out past it. The camera does not move and does not reframe; it ends holding on the empty red gallery with the single white bundle at the seventh door. Hard low afternoon sunlight running down the length of the gallery, the sun roughly aligned with the corridor axis and low behind camera, 3:1 with the shadow side lifted by bounce off the red walls; brush marks in the red paint and wood grain clearly visible, shadows dark red rather than black. Keep the same coat, bundle, door spacing and saturated single-hue palette. Avoid: desaturated color, mixed color temperature, neon, handheld shake, lens flare, other people, text, watermark, shallow depth of field.
 ```
 
 配套参考：景别、焦段与覆盖几何见 [`../cinematic-language.md`](../cinematic-language.md)；调色与光比语言见 [`../lighting-and-color.md`](../lighting-and-color.md)；"人群糊成一团"的修复路径见 [`../failure-modes.md`](../failure-modes.md)。

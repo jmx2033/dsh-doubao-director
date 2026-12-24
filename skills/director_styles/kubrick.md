@@ -142,34 +142,32 @@ negative_prompt_adds: ["handheld shake", "camera orbit", "ease-in ease-out camer
 - 命题：这个空间代表 <制度 / 机器 / 哲学问题>
 - 构图：18-25mm，单点透视，消失点在画幅正中；人物骑中轴或严格镜像
 - 运动：仅"锁定"或"沿消失点轴线匀速推轨 0.1-0.25 m/s"，无加减速，不重新构图
-- 光：高照度均匀硬光，比 2:1，画面内可见且对称排布的光源阵列，短硬阴影互相抵消、无大块暗部
+- 光：高照度均匀硬光，光比 2:1，画面内可见且对称排布的光源阵列；多灯阵列互相填影后仍保留短而整齐的硬阴影，无大块暗部
 - 色：墙地低饱和冷白灰；本空间指定色块 <血红 / 金 / 纯黑>
 - 声：一段乐曲覆盖整段，独立于情绪；环境声取 <通风 / 伺服 / 硬地脚步回声>
 - 节奏：ASL 12-40 秒；同一构图回来 2-3 次
 输出：分镜表 + 每镜的消失点坐标与运动速度
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-[18mm | 25mm], dead-centre symmetrical composition, one-point perspective with the vanishing point at frame centre.
-Camera: [locked] or [pure dolly-in along the vanishing axis at constant speed, no ease-in, no ease-out, no reframing].
-[Subject] begins [start state, standing on the centre axis], then performs [one deliberate action, slower than natural].
-Nothing else in frame moves. Even hard illumination from [visible symmetrical light array], 2:1; multiple short hard shadows cancelling each other, no large dark area anywhere.
-End with [subject still on the centre axis, symmetry intact].
-Maintain the vanishing point, the geometric floor/wall pattern, the cold white palette, [face, costume, object].
-Avoid: handheld shake, camera orbit, ease-in ease-out, reframing, warm fill, shallow depth of field, text, watermark.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-[Symmetrical wide | frontal medium], 18mm-equivalent, camera height [1.5m | 0.6m], one-point perspective.
-Vanishing point exactly at frame centre; [corridor | hall | chamber] walls converging; subject riding the centre axis.
-Lighting: even hard illumination from a visible symmetrical array of [ceiling panels | wall sconces]; 2:1; short hard shadows in several directions cancelling each other, no large dark area; deep focus, everything sharp front to back.
-Palette: cold white and grey walls, one saturated block of [blood red | gold] occupying [floor | one wall].
-Expression: neutral, held, faintly wrong — [a smile kept 4 seconds too long | direct gaze into lens].
-1.85:1. No bokeh, no soft focus, no warm fill, no text, no watermark.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物；广角贴身时允许本风格特有的透视膨胀，不刻意修正为正常畸变。
 ```
 
 ## 落地示例 / Worked example
@@ -180,17 +178,15 @@ Expression: neutral, held, faintly wrong — [a smile kept 4 seconds too long | 
 
 调度：走廊是一条 14 米长的对称通道，门在正中。他从摄影机前 2 米处出发，背对镜头沿中轴走到门前，全程不偏离中线。抬手到门锁高度，停 4 秒，放下；再抬一次，同样的高度、同样的时长、同样地放下——两次动作完全一致，只有第二次他的肩膀低了一点。然后他 180 度转身，沿同一条中轴走回摄影机，直到走出画面。摄影机全程不动。
 
-关键镜头 SH1 完整规格：对称广角，18mm，走廊层高 3 米、机位取一半的 1.5 米（这样天花与地面的收拢楔形上下对称），消失点落在门缝正中（水平 50%，垂直 50%），全镜锁定 24 秒。顶部两排灯管对称排布并且入画，照度均匀，比 2:1，短硬阴影互相抵消；地面瓷砖的网格线直接指向门。地板中央有一块饱和血红的地垫，是全画面唯一的高饱和色。音乐是一段圆舞曲，从第一帧到最后一帧不变。
+关键镜头 SH1 完整规格：对称广角，18mm，走廊层高 3 米、机位取一半的 1.5 米（这样天花与地面的收拢楔形上下对称），消失点落在门缝正中（水平 50%，垂直 50%），全镜锁定 24 秒。顶部两排灯管对称排布并且入画，照度均匀，光比 2:1，多灯阵列填影后仍保留短而整齐的硬阴影；地面瓷砖的网格线直接指向门。地板中央有一块饱和血红的地垫，是全画面唯一的高饱和色。音乐是一段圆舞曲，从第一帧到最后一帧不变。
 
 生成端注意：24 秒的凝视不必一次做出来。锁定构图是最容易接的素材——用同一组参数分 3 段生成再首尾相接，接点选在他手停住不动的那两秒；工具若提供续写/延长入口，直接用它接。
 
 ```text
-Locked camera, 18mm, dead-centre symmetrical one-point perspective down a 14-metre grey apartment corridor.
-Two symmetrical rows of ceiling tubes are visible in frame; even hard illumination, 2:1, short hard shadows in several directions and no large dark area, deep focus.
-A red doormat sits centred at the far door — the only saturated colour. Tile grid lines converge on the door seam.
-The man stands exactly on the centre axis, back to camera, holding a wrapped parcel. He raises his hand to lock height,
-holds, lowers it; raises it again identically, holds, lowers it. He then turns 180 degrees and walks straight back
-along the centre axis toward camera at constant pace. The camera does not move or reframe at any point.
-Maintain the vanishing point at frame centre, the tile pattern, the cold white palette, his face and coat.
-Avoid: handheld shake, camera orbit, ease-in ease-out, reframing, warm fill, shallow depth of field, text, watermark.
+机位锁定，84° 经典广角，距走廊尽头约 14 米，消失点严格落在画幅正中，单点透视。
+画面内两排对称顶灯管清晰可见；均匀硬光，光比 2:1，短硬阴影朝多个方向但无大块暗部，前后景皆清晰。
+尽头的门正中放着一块红门垫——全场唯一高饱和色；地砖网格线全部汇向门缝。
+人物严格站在中轴、背对镜头，手捧包裹；抬手至门锁高度，停住，放下；以完全相同的动作再抬一次、停住、放下；随后 180 度转身，沿中轴匀速直直走回镜头。
+摄影机全程不移动、不重新构图。
+保持消失点居中、地砖纹样、冷白灰主调、人物长相与外套一致；不手持晃动、不绕拍、不加减速、不重新构图、不加暖色补光、不浅景深、不加文字或水印。
 ```

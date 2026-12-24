@@ -154,16 +154,25 @@ negative_prompt_adds: [holographic interface, neon signage, cluttered cyberpunk 
 禁止：全息 UI、霓虹、赛博街景、手持、硬边阴影、暖冷分离调色。
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked camera, or a single constant-speed lateral track of about three metres with no acceleration; 21mm equivalent, eye level, centered one-point composition. The frame is dominated by an unadorned concrete structure; the horizon sits at one-eighth of the frame height. A single human figure, about eight percent of frame height, walks from the right third toward the centre at a steady pace, stops, and remains still for the last third of the clip. Fog begins at roughly ten metres and thickens with distance, so the far plane reads two to three stops lighter than the foreground — a depth gradient, not an overall blur. Backlight from one large lit surface behind the figure, key ratio 6:1, soft, no hard shadow edges; the figure reads as a half-silhouette. Single dominant hue: ochre. Hold two seconds of empty frame before the figure enters and three seconds after he stops. Maintain the low-saturation single-hue palette, the concrete texture, the same coat and silhouette. Avoid holographic interfaces, neon, cyberpunk clutter, hard shadows, handheld shake, split warm-cool grading, lens flare.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-21mm-equivalent extreme wide, eye level, centered symmetric one-point composition. A vast unadorned concrete structure fills the frame; a single doorway of known human scale sits at the centre for reference. One figure stands at about eight percent of frame height in the left third, reading as a half-silhouette against a large backlit surface. Horizon at one-eighth of the frame height, the rest is negative space. Fog as a depth gradient: sharp in the near ten metres, two to three stops lighter beyond thirty. Soft backlight, key ratio 6:1, no hard shadow edges, no flare. Single dominant hue, ochre sand, low saturation, mid contrast, with one very small warm lamp deep in frame as the only accent. 2.39:1. No text, no watermark, no holographic interface, no neon, no cyberpunk detail, no busy background.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example
@@ -179,7 +188,7 @@ Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
 - 弱写法：`epic sci-fi corridor, mysterious atmosphere, monumental scale`——模型给一条拥挤的赛博走廊加霓虹灯带。
 - 强写法：给几何体、材料、已知尺寸参照物和人物占画面高度的百分比，再把雾写成分米级的纵深梯度。
 
-生成方式：全长约 28 秒，超过单条 clip 的常见时长上限，拆成两条。接缝放在他站定不动的那一拍——画面里没有任何东西在动，末帧接首帧最不可见。第一条约 13 秒：他从尽头窗前进画，沿中线走 18 米，在门前 2 米处停下，站定 3 秒。下面是第二条（约 15 秒）的成品提示词。
+生成方式：全长约 28 秒，超过单条 clip 的常见时长上限，拆成两条。接缝放在他站定不动的那一拍——画面里没有任何东西在动，末帧接首帧最不可见。第一条约 13 秒：镜头在他进画前先留 2 秒空镜，他从尽头窗前进画，沿中线走 18 米，在门前 2 米处停下，站定 3 秒（这是「站定后留 3 秒」的角色余波；人物出画后的 3 秒空镜在第二条末尾补齐）。下面是第二条（约 15 秒）的成品提示词。
 
 ```text
 Locked camera, 21mm equivalent, eye level, dead-centre one-point perspective down a forty-metre concrete apartment corridor with identical doors on both sides and one tall backlit window at the far end. A figure about eleven percent of frame height already stands motionless twenty-two metres away, two metres short of one door, holding a cloth-wrapped parcel; he never raises a hand toward the door. He crouches, sets the parcel down on the centre line of the corridor floor rather than at the door, stands, turns, and walks back along the centre line toward the far window, shrinking to about six percent of frame height before he disappears into the lit plane. The camera holds on the empty corridor and the parcel for the final four seconds. Thin fog fills the corridor as a depth gradient, the far end reading two stops lighter than the foreground. Backlight from the far window only, backlight-to-frontfill ratio 6:1, soft, no hard shadow edges; the figure stays a half-silhouette throughout. Single dominant hue, cold teal-grey, low saturation, with one small warm ceiling lamp mid-corridor as the only accent. Maintain the bare concrete texture, the same coat and parcel. No text, no watermark, no other people, no neon, no holographic interface, no handheld shake, no lens flare.

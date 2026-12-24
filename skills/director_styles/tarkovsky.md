@@ -44,7 +44,7 @@ The camera stands still and lets water, fire, and time perform in the character'
 
 - 主力焦段 28–35mm，f/5.6–f/8 深焦：前景的水面、中景的人、远处的门要同时清晰，用景深而不是切镜建立层次。
 - 深焦是有代价的：35mm f/8 的超焦距约 5 米，把焦点放在那里，清晰范围是 2.5 米到无限远。所以前景反光面要摆在 2.5 米以外；贴到 1 米内的前景在这个光圈下一定糊，那是另一种镜头（质地特写），不能和深焦分层混在同一个镜头里。
-- 移动只有两种：恒速极慢横移（无加减速，10 秒内 ≤ 1 米），或对一件物体而非一张脸的缓慢推近。
+- 移动只有两种：恒速极慢横移（无加减速，10 秒内 ≤ 1 米），或对一件物体而非一张脸的缓慢推近；不跟拍人物行走。
 - 机位高度在腰到胸之间，站着不飘；不用手持、不用轨道加速、不用无人机揭示。
 - 构图强制三层以上纵深，最前一层常是反光面（积水、玻璃、湿地砖）。
 - 垂直分层是签名动作：天花板漏水 → 墙面水痕 → 地面水洼，一个镜头贯通上下。
@@ -85,7 +85,7 @@ The camera stands still and lets water, fire, and time perform in the character'
 style_id: tarkovsky
 lens_kit_mm: [28, 35, 50]   # 广角到标准，深焦分层；靠景深而非切镜建立层次
 camera:
-  prefer: [locked hold, very slow lateral dolly, slow push-in on an object, slow tilt down to water, walking-pace follow from behind]
+  prefer: [locked hold, very slow lateral dolly, slow push-in on an object, slow tilt down to water]
   avoid: [handheld shake, whip pan, orbit, crash zoom, drone reveal]
   motion_budget: low          # 10 秒内位移 ≤ 1 米，恒速，无加减速
   height: "waist to chest, level or slightly low, planted like a witness"
@@ -150,16 +150,25 @@ negative_prompt_adds: [saturated colors, hard-edged shadows, lens flare, fast ca
 结尾：一个不解释的动作。禁止反转、禁止解释、禁止音乐煽情。
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked camera, or an extremely slow constant-speed lateral dolly of no more than one metre across the whole clip, no acceleration. Waist-height framing, 35mm equivalent, deep focus so the wet foreground and the far door are both sharp. The figure starts <state>, then makes one minimal action: <breath / turn of the head / setting one object down>, at half the speed of real life. Throughout, water drips steadily from the ceiling into a shallow pool in the foreground and thin steam drifts across the frame from camera-left. Overcast window light, 2.5:1, no hard shadows; a single small flame off to one side flickers on the wet wall. End with the figure still in frame, unmoving, the water still dripping. Maintain the mud-brown and moss-green low-saturation palette, the wet stone texture, the same face and clothing. Avoid saturated color, hard-edged shadows, lens flare, fast camera movement, glossy clean surfaces, orchestral music.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 恒速极慢横移 / 对一件物体而非一张脸的缓慢推近】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-35mm-equivalent deep-focus frame, waist-height eye line, three distinct depth planes. Foreground: a shallow pool of standing water on a cracked floor, reflecting the ceiling. Middle: a figure standing three-quarters away from camera, off-center to the right, only the back of the neck and one shoulder readable. Background: a half-open door onto a dim, damp room. Overcast daylight through a tall window, key ratio 2.5:1, no hard shadow edges; one small flame on a ledge camera-left. Palette mud brown, wet stone grey, moss green, sepia, low saturation, low contrast, textures dominant: peeling plaster, soaked wood, rust. 1.66:1. No text, no watermark, no plastic, no printed labels, no lens flare, no symmetrical stage composition.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example

@@ -102,7 +102,7 @@ palette:
   contrast: mid
 editing:
   avg_shot_length_s: "3-7 动作段；5-9 情绪段"
-  transition_bias: ["hard cut", "match cut", "dissolve"]
+  transition_bias: ["hard cut", "match cut"] # 本风格禁用同场溶解
   coverage_style: "完整经典覆盖：主镜 + 反打 + 反应 + 插入，切点落在反应而非揭示"
 sound:
   music: 单人物动机旋律，比情绪转折早 1-2 秒进入
@@ -148,27 +148,25 @@ negative_prompt_adds: ["dutch angle", "handheld shake", "camera orbit", "slow mo
 输出：分镜表（编号 / 时长 / 景别 / 焦段 / 角度 / 运动 / 调度 / 光 / 连续性锚点）
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-[35mm | 135mm], [eye level | 1.2m child-height low angle], [locked | slow dolly-in at walking pace, 1.2 m/s].
-[Subject] begins [visible start state, holding X, eyes on Y], then [one primary action with direction and pace].
-[One environmental beat: dust drifting in the beam, a curtain moving, a distant light changing].
-Soft warm tungsten ambient plus a single hard shaft from [named practical] through faint haze.
-End with [named facial change] and [final body position]. Maintain [face, costume, prop, corridor light, palette].
-Avoid: dutch angle, handheld shake, camera orbit, slow motion, extra people, text, watermark.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-[Shot size] of [subject], 35mm-equivalent, [child-height low angle | eye level].
-Three-plane depth: [foreground object] / [subject] / [background event or visible exit].
-Lighting: soft ambient base plus one hard visible beam from [named practical] through thin haze;
-3:1 in warm beats, 8:1 under threat; hair rim from behind.
-Palette: amber and desaturated blue-green, single saturated accent [red garment | white lamp].
-Expression: [muscular action, e.g. eyebrows lifted, lips parted 1cm, breath held].
-16:9, 1.85:1 framing. No text, no watermark, no extra figures, no wide-angle distortion.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example
@@ -182,11 +180,10 @@ Expression: [muscular action, e.g. eyebrows lifted, lips parted 1cm, breath held
 关键镜头 SH3 完整规格：中近景反应，135mm，眼平，机位锁定，架在他前方 3 米——135mm 在这个距离给到约 0.8 米宽的画幅（胸口以上），他身后 9 米的走廊被压平成一片暖色。柔顶光做底，门缝漏出的那条暖光是他脸上唯一的硬光；灯灭时他脸上少掉整整一档。观众先看到脸暗下去，1.5 秒后才切回 SH1 那个贴地广角——这时门缝里已经没有光。反应在前、揭示在后，顺序不能反。音乐动机在他抬手前 1.5 秒进入，在灯灭的那一帧停住。
 
 ```text
-Medium close-up, 135mm, eye level, locked camera 3m in front of him; the warm corridor behind him compresses to a flat amber wash.
-The man begins facing the closed door, wrapped parcel held at chest height, right hand rising toward the lock.
-A thin warm light under the door goes out; his face loses one stop of light on that beat.
-His hand lowers, he takes one step back, breath held, then turns away from the door.
-Dust drifts in the ceiling lamp's beam. End on his profile as he starts walking back down the corridor.
-Maintain his face, brown coat, wrapped parcel, warm tungsten corridor light.
-Avoid: dutch angle, handheld shake, camera orbit, slow motion, extra people, text, watermark.
+中近景，29° 短长焦肖像，眼平机位锁定，距人物 3 米；身后 9 米的走廊被压平成一片暖琥珀色。
+人物面朝关闭的门，包裹抱在胸前，右手抬向门锁。
+门缝下那条细暖光熄灭，那一拍他的脸暗下一档。
+手放下，后退半步，屏住呼吸，随后转身离开门。
+顶灯光束里有浮尘；结尾落在他沿走廊走回的侧脸。
+保持长相、棕色外套、包裹与暖钨丝走廊光一致；不斜角、不手持晃动、不绕拍、不慢动作、不添加额外人物、不加文字或水印。
 ```

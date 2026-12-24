@@ -476,7 +476,7 @@ dsh-doubao-director/
   scanAll/resolveRef/mentionedIn/saveEntry/addImages/removeEntry(移到.trash)/importFromStudio(独立复制，不依赖源库)/catalogText。
 - `lib/compose.js`（新增）：composeDraw 组合显式引用 + 自动识别画面提到的库名 + 关键词（situation/expression/pose/shot/light）+ 人物 traits +
   「@Image1（图1）… 参考图角色契约」+「只允许转移身份/服装/空间/道具；严禁转移姿势/表情/镜头/构图/光线/背景」。
-- `lib/styles.js`（新增）：参考 DirectorSKILL（20 种导演风格双语 lens 精选 11 种）与 kn-anime（15 种动画传统 style_prefix 精选 10 种），
+- `lib/styles.js`（新增）：参考 DirectorSKILL（20 种导演风格双语 lens 精选 11 种）与 kn-anime（当时 15 种动画传统 style_prefix 精选 10 种；现为 18 种画风档案（UI 可选锚定 16 项），含表情包/四格/轻小说插画），
   做成纯本地词表（`directorStyle`/`artStyle` 配置，默认 auto），按选择作为生图/生视频提示词前缀注入，锁画风防漂移。
 - `doubao_draw` 增强：全部关键词与自有库参数、composeDraw、参考图上传（CDP DOM.setFileInputFiles）、三档策略 + 冷却（gateRejected 不进任何兜底）、返回 imageRef。
 - `doubao_make_video` 增强：`from_image` 参数（直接传 doubao_draw 的 files[0]，首帧图生视频，同一设定动起来）；buildDirective 加风格行 + @Image 角色契约（导出便于测试）。

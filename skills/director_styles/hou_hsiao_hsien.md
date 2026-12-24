@@ -4,6 +4,9 @@ title: 侯孝贤导演风格 Skill
 description: 用于学习并转化侯孝贤式的固定长镜头、远观式取景、门框纵深、实时时间与省略叙事。请用于原创创作，不要复制其具体镜头、台词、角色或受版权保护的表达。
 ---
 
+> 外部参考说明：本 Skill 中指向 assets/、references/ 或 ../ 的路径属于上游导演体系的配套资料，本插件安装时不会随附；**这些外部链接一律可选，缺失不影响执行**，按本文件正文规则与同目录 skills/director_styles/ 实存模块工作即可。
+
+
 # 侯孝贤导演风格 Skill
 
 Load this file when 用户点名「侯孝贤 / Hou Hsiao-hsien 风格」，或当场景需要不动的机位、真实时间、日常行为承载情绪，以及靠切点跳过大事件的省略叙事。
@@ -92,7 +95,7 @@ lens_kit_mm: [50, 85, 100]   # 从 6-12 米外用中长焦拍全景：远，但�
 camera:
   prefer: ["locked long hold on sticks", "minimal reframe pan under 20 degrees", "hold on the empty room after everyone leaves", "shoot one room from inside another through a doorway", "deep-focus three-plane static frame"]
   avoid: ["push-in", "handheld", "crane", "orbit", "cut to close-up"]
-  motion_budget: none          # 唯一允许的运动是慢到观众察觉不到的补构图摇
+  motion_budget: minimal       # 唯一允许的运动是慢到观众察觉不到的补构图摇（10–20 度极慢摇）
   height: "seated eye height 1.0-1.2m, locked, unchanged for the whole scene"
 shot_size_bias: ["wide", "medium wide", "doorway-framed wide", "medium two-shot at distance", "empty room after exit"]
 composition: ["doorway or window frame eating the outer quarter of the frame", "three simultaneous planes of activity", "figures small and off-centre", "flat frontal wall behind the action", "camera positioned outside the room being filmed"]
@@ -156,16 +159,25 @@ negative_prompt_adds: ["camera push-in or zoom", "handheld shake", "close-up", "
 输出：分镜表（编号 / 时长 / 景别 / 焦段 / 机位距离 / 门框位置 / 三层内容 / 声床 / 连续性锚点）
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked camera on a tripod, no movement of any kind: no push-in, no zoom, no reframe. 50mm equivalent, camera about <9> metres from the subject, at seated eye height, positioned inside an adjacent room so that a doorframe crops the outer quarter of the frame on both sides. Focused deep, at the f/8 hyperfocal distance, so everything from about five metres back to the far doorway is sharp; the doorframe in the near foreground stays a dark, slightly soft mask and is not meant to carry detail. Foreground: <a small continuous activity>. Middle ground: <the main figures, doing an ordinary task, small in frame>. Background: <a further doorway or street where something continues to move>. Over the clip, the only changes are ordinary: <person A finishes the task and sets it down>, <person B crosses the far doorway and does not return>, a ceiling fan turns, steam rises from a cup, a curtain moves in the draught. Daylight from the doorway is the only key, interior about one and a half stops under, 3:1, no hard shadows, nobody is relit. Full location sound bed. Keep the same faces, clothing, room, and light. Avoid: camera push-in, zoom, handheld shake, close-up, shallow depth of field, dramatic lighting, music, slow motion.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 仅在人物快出画时 10–20 度极慢补构图摇】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-Static wide frame photographed from inside an adjacent room, 50mm equivalent, camera at seated eye height about 9 metres back; a doorframe crops the left and right quarters of the image, placing the viewer outside the room. Focused at the f/8 hyperfocal distance: everything from about five metres back is sharp, while the near doorframe reads as a dark, slightly soft mask. Three distinct planes: foreground <object or activity at the threshold>, middle <two or three people doing ordinary tasks, none looking at camera, none centred>, background <a further doorway onto a courtyard or street>. Daylight from the doorway is the only source; the interior sits one to two stops darker, ratio 3:1, soft, no hard shadow edges, faces partly in shadow and that is correct. Palette: aged wood brown, whitewashed wall, green foliage outside, washed indigo cloth, plus exactly one saturated accent. Mid saturation, mid contrast, real room clutter left in place. 1.85:1. No text, no watermark, no dramatic lighting, no shallow depth of field, no close-up, no staged symmetry.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example

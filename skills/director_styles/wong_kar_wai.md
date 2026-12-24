@@ -45,7 +45,7 @@ The camera stands too close, too obstructed, and one beat too late — exactly t
 
 - 焦段两极：18–25mm 贴到 40cm 内拍狭窄空间和变形的近身；85mm 隔街压缩人群，中间焦段少用。
 - 手持是默认，但幅度小：像人在犹豫时的微调，不是奔跑时的晃动。
-- 步进印片感（step-print）：低帧率拍摄（8–12 fps）配长快门（约 1/8 秒），再把每一帧重复打印 2–3 次填回正常时长。拖影来自那个长快门，不是来自抽帧——只抽帧不开慢门只会得到卡顿。一段只用一次。
+- 步进印片感（step-print）：只写可见结果——「抽帧般的顿挫与长快门拉出的拖影」，拖影来自长快门而非单纯卡顿；**不把 fps、快门秒数或重复次数写进生成提示词**。一段只用一次。
 - 前景遮挡是硬规则：门框、栏杆、玻璃、水壶、纱帘、别人的肩膀——每个镜头至少有一样东西挡在人和镜头之间。
 - 人物贴边或被空间切割，允许头顶被切、脸只剩三分之一。
 - 镜头不解释事件，它记录距离：两个人之间的厘米数比他们说了什么重要。
@@ -54,7 +54,7 @@ The camera stands too close, too obstructed, and one beat too late — exactly t
 
 - 反差比 6:1–10:1，光比全靠实用光（霓虹管、路灯、走廊灯泡、冰箱灯、电视机），不带补光。
 - 分清哪些实用光是硬的：裸灯泡、射灯、窗外招牌的直射是硬源，负责硬边和高光比；霓虹管是细长的线光源，本身偏柔，它的活是染色和勾轮廓，别指望它给你硬边阴影。
-- 一个空间只用两三种颜色，且互补：绿与品红、金与青、红与墨绿。颜色是情绪滤镜，不必符合物理。
+- 一个空间只用两三种主色，且互补：绿与品红、金与青、红与墨绿；其余只作中性底色与肤色，不额外堆第四种高饱和色。颜色是情绪滤镜，不必符合物理。
 - 高饱和、高对比，暗部压得下去但保留霓虹在湿表面上的反射。
 - 空气要脏：烟、蒸汽、雨后水汽，让光柱可见。
 - 室内偏暖闷（钨丝黄），室外偏冷湿（青绿），人物在两者之间穿行。
@@ -153,16 +153,25 @@ negative_prompt_adds: [locked tripod stillness, symmetric center framing, even s
 结尾：错过、离开或没说出口。禁止解释、禁止和解、禁止对称构图。
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Small-amplitude handheld reframing throughout — the operator adjusting, not shaking. 25mm equivalent, shot from a corner through a foreground obstruction (<door frame / railing / hanging curtain>) that stays fixed in the left third of the frame and covers part of the subject's body. The subject starts <state>, then performs one withdrawing action: <hand lowered / object moved to the other hand / a half step back>, rendered in step-printed slow motion — long-shutter trails behind the moving hand plus a repeated-frame stutter, not smooth interpolated slow motion — while the background stays at normal speed. Green neon spills from off-screen right onto the wet wall; warm tungsten from a corridor bulb rims the subject's cheek; smoke or steam drifts through the light beam. Framing stays off-center with the head cropped at the top edge; the face is never fully frontal. End with the subject still partly hidden behind the obstruction. Maintain the same face, clothing, object, the green-and-amber neon palette, the high-contrast wet surfaces. Avoid locked tripod stillness, symmetric composition, even soft fill light, smooth gimbal glide, clean unobstructed view, desaturated color.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-25mm-equivalent handheld frame, shot from a corner of a narrow humid corridor at night. A fixed foreground obstruction (<a door frame / a metal railing>) occupies the left third and crops the subject's torso. The subject is pushed to the right edge, seen in three-quarter profile, head cropped at the top of the frame, face two-thirds hidden. Practical lighting only: green neon leaking from a sign off-frame right onto a wet wall, plus a warm tungsten corridor bulb rimming the cheek; key ratio 8:1, hard sources, visible smoke in the beam. Palette neon green, deep red, tungsten amber with magenta accents, high saturation, high contrast, shadows deep but holding reflections on wet surfaces. 1.85:1. No text, no watermark, no symmetric framing, no even fill light, no dry clean surfaces, no fresh paint, no frontal portrait.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物；广角贴身时允许本风格特有的夸张变形，不强求几何校正。
 ```
 
 ## 落地示例 / Worked example

@@ -117,7 +117,7 @@ performance:
 aspect_bias: "2.39:1"
 ai_video:
   clip_duration_s: "4-8"
-  prompt_bias: "点名唯一实用光源实体，把推进写成百分比，把景深写成光圈值；主体动作限定为一个职业性小动作（对齐、擦拭、翻页、点击）。"
+  prompt_bias: "点名唯一可见实用光源实体，把推进写成可见的构图收紧，把景深写成前景/背景虚化与焦点落点；主体动作限定为一个职业性小动作（对齐、擦拭、翻页、点击）。"
   risk: "模型给出手持漂移、镜头光晕和压死的纯黑，或把'干净'渲染成塑料感 CG。缓解：负面词写 handheld drift / lens flare / crushed black；正面写 fine film grain、dust-free air、locked frame with zero breathing。"
 negative_prompt_adds: [handheld drift, camera shake, lens flare, crushed pure black, warm romantic glow, atmospheric haze, visible bokeh balls, wide-angle distortion]
 ```
@@ -126,7 +126,7 @@ negative_prompt_adds: [handheld drift, camera shake, lens flare, crushed pure bl
 
 1. 画出信息流动表：谁在第几分钟知道什么，观众领先或落后多少。
 2. 为每个镜头写出机位三要素（高度、距离、角度），确认可精确复现。
-3. 选定长焦焦段并写出光圈值，确认背景被压成不可读色块。
+3. 用短长焦视角与物理机位距离取景，确认背景被压成不可读色块，以焦点落点与虚化程度表达景深而不写光圈值。
 4. 点名每个场景的实用光源实体，并确认它在画面里可见或其方向可推断。
 5. 检查阴影：黑位必须抬起，阴影里能看见纹理。
 6. 把镜头推进写成画幅百分比和秒数（例如 8 秒内推 4%）。
@@ -151,16 +151,25 @@ negative_prompt_adds: [handheld drift, camera shake, lens flare, crushed pure bl
 结尾：反高潮，留一个未闭合的事实。禁止手持、禁止光晕、禁止压死黑、禁止雾。
 ```
 
-Image-to-video motion prompt（英文，用于 Step 10，接关键帧）：
+Image-to-video motion prompt（中文，用于 Step 10，接关键帧；UI 参数由平台控制，不写进提示词）：
 
 ```text
-Locked frame with zero breathing, or an imperceptible push-in of four percent of frame width over the whole clip on a mechanical dolly. 85mm equivalent at f/2.2, exact eye level, shot from a surveillance position <behind glass / from the far end of the corridor>; the background is compressed into unreadable soft colour blocks. The subject performs one professional micro-action: <aligns the object square to the edge / wipes it once / turns a page>, with small emotional amplitude and no look toward camera. A single practical source lights the scene — <a desk lamp camera-left / a monitor / a corridor sconce> — key ratio 5:1; shadows stay teal-green with readable texture, blacks lifted, air completely clean with no haze. End on the subject still, holding for a beat after the action completes. Maintain the low-saturation teal-and-amber palette, the fine film grain, the same face, clothing, and object. Avoid handheld drift, camera shake, lens flare, crushed black, warm glow, atmospheric haze, bokeh balls, wide-angle distortion.
+以对角线视野与物理机位距离控制构图（如 47° 标准普通 / 29° 短长焦肖像 / 84° 经典广角），镜头【锁定 / 匀速推近 / 横移】，速度按可见位移描述，不写毫米焦段、光圈或画幅。
+[主体] 从 [可见起始状态] 开始，完成 [一个明确方向的主动作]；只出现 [活跃参考] 对应的角色，无额外人物。
+[一个环境节拍：光束里的浮尘、窗帘被风掀起、远处灯光变化]，动作与光线按物理连续。
+[可命名实用光源] 提供主光，阴影形态与反射面保持一致；结尾落在 [面部变化] 与 [最终身体位置]。
+保持 [长相、发型发色、服装、道具、空间配色] 与参考一致；不切镜、不加文字或水印、不手持晃动、不绕拍。
 ```
 
-Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
+Keyframe / still prompt（中文，用于 Step 8，接图像模型；画幅由平台控制，不写进提示词）：
 
 ```text
-135mm-equivalent frame at f/2.2, exact eye level, shot from the far end of a corridor so the subject is isolated and the background compresses into unreadable soft colour blocks. Subject placed on the right third, dead space left of them. Exact horizontal and vertical alignment, no wide-angle distortion, no tilt. Lighting from one practical source only, a wall sconce camera-left, key ratio 5:1; shadows read teal-green with visible texture, blacks lifted, no crushed black, air perfectly clean with no haze or light shafts. Palette teal-green shadow, desaturated charcoal, cold grey, with one amber practical as the only warm accent and a single natural skin tone. Low saturation, low contrast, fine film grain. 2.39:1. No text, no watermark, no lens flare, no bokeh balls, no warm romantic glow, no fog.
+[景别] 的 [主体]，以 [对角线视野 + 物理机位距离] 确定取景，不写毫米焦段、光圈或画幅。
+三层纵深：前景 [遮挡或道具] / 中景 [主体] / 背景 [事件或可见出口]。
+光线：[可见光源方向] 形成主光，[阴影形态与反射面] 与整体光比保持本风格特征；轮廓光从 [方向] 勾出发梢与肩线。
+色彩：[主色板] + 单一强调色 [具体物件]；不套滤镜、不发灰。
+神态与动作：[具体可见的表情与肢体细节]，姿势表情构图一律按文字重新安排。
+无文字、无水印、无参考图之外的新人物、无镜头畸变。
 ```
 
 ## 落地示例 / Worked example
@@ -171,10 +180,10 @@ Keyframe / still prompt（英文，用于 Step 8，接图像模型）：
 
 调度：关键选择是摄影机先于人物在场。镜头架在走廊另一端 14 米外，135mm，人物走进这个已经存在的画框里——观众从一开始就在监视他。走廊比画幅窄，所以他不可能从画框侧边走进来：他是从画面左侧一个楼梯口的门里侧身出来的，这一步同时交代了他是从哪来的。他停在门前，不抬手，直接蹲下把盒子放在门垫上；然后做两个多余动作：把盒子的边与门框推成平行（用了 2 秒），再用袖口擦掉盒盖上的一个指印。这两个动作把"送礼"改写成"清理现场"。他起身，退后，转身沿走廊走开——135mm f/2.2 对焦在 14 米时景深只有约 1.5 米，所以他往里走不到两步脸就已经不可读了。镜头不跟随，继续拍那个对齐的盒子。
 
-单镜规格：中全景 / 135mm f/2.2 / 机位眼高、走廊正后方 14 米、无角度偏移 / 全长约 16 秒，每 8 秒推进画幅宽度的 4%——注意这个推进不改变景别，它只是把构图收紧到观众说不出哪里变了 / 光：走廊壁灯是唯一光源，光比 5:1，门缝下透出的琥珀色是画面里唯一暖点，阴影青绿且有纹理。
+单镜规格：中全景 / 135mm f/2.2 / 机位眼高、走廊正后方 14 米、无角度偏移 / 全长约 16 秒，每 8 秒推进画幅宽度的 4%——注意这个推进不改变景别，它只是把构图收紧到观众说不出哪里变了 / 光：走廊壁灯是唯一可见光源，光比 5:1；门缝下透出的琥珀色是壁灯漏光在地面形成的光带而非第二个光源，也是画面里唯一暖点，阴影青绿且有纹理。
 
 - 弱写法：`tense thriller hallway, cold color grading, he leaves a package and walks away`——模型给一个带光晕、有雾、轻微手持的通用惊悚镜头。
-- 强写法：写死焦段与光圈、把推进写成 4%、点名唯一光源实体、并把"犹豫"替换成两个可观察的职业性动作。
+- 强写法：用对角线视野与物理机位距离锁住构图、把推进写成可见的构图收紧、点名唯一可见光源实体、并把"犹豫"替换成两个可观察的职业性动作。
 
 生成方式：整场约 16 秒，是两条 8 秒 clip，机位、焦段、光完全相同——锁死画框里只有他在动，所以末帧接首帧看不出接缝。第一条：空门框先在画面里存在 2 秒，他从画左的楼梯口侧身进来，停在门前，蹲下，末帧是他蹲着、盒子刚要落地。下面是第二条的成品提示词，它承载那两个把"送礼"改写成"清理现场"的动作。
 
