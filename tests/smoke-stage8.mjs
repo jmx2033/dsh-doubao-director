@@ -75,6 +75,27 @@ for (const k of Object.keys(DIRECTOR_STYLE_LABEL)) if (k !== 'auto') assert.ok(d
 for (const k of Object.keys(ART_STYLE_LABEL)) if (k !== 'auto') assert.ok(artStyleText(k).length > 100, '画风缺原文: ' + k)
 assert.ok(directorStyleText('shinkai_film').includes('天空占画面上方'), '新海诚分镜风格含天空构图')
 assert.ok(preview200(directorStyleText('wong_kar_wai')).length <= 202, '设置页预览截到 200 字')
+// 设计稿参考边界：场景不带人物/服装，服装不带场景
+const libNow = lib.scanAll()
+const sceneId = libNow.scenes[0] && libNow.scenes[0].id
+const sceneDraft = composeDraw({ prompt: '场景设计稿：雨夜霓虹电车站', characters: ['xiaoyu'], outfits: ['dark_tide'], scene: sceneId }, libNow)
+assert.equal(sceneDraft.refs.filter((e) => e.category === 'characters' || e.category === 'outfits').length, 0, '场景设计稿不挂人物/服装')
+assert.equal(sceneDraft.refs.filter((e) => e.category === 'scenes').length, 1, '场景设计稿只挂场景')
+assert.ok(sceneDraft.prompt.includes('本稿为场景设计稿，不引入任何人物、服装或道具参考'))
+const outfitDraft = composeDraw({ prompt: '服装设计稿：深海潮汐礼服三视图', characters: ['xiaoyu'], outfits: ['dark_tide'], scene: sceneId }, libNow)
+assert.equal(outfitDraft.refs.filter((e) => e.category === 'scenes').length, 0, '服装设计稿不挂场景')
+assert.ok(outfitDraft.prompt.includes('不引入任何场景参考'))
+// 误伤回归：普通出图提到「场景设计稿风格」或「无人岛场景」不能触发设计稿过滤
+const normal1 = composeDraw({ prompt: '少女在场景设计稿风格里站在海边回眸', characters: ['xiaoyu'], scene: sceneId }, libNow)
+assert.equal(normal1.refs.filter((e) => e.category === 'characters').length, 1, '普通出图不误丢人物')
+assert.ok(!normal1.prompt.includes('画面中无人'))
+const normal1b = composeDraw({ prompt: '女孩在场景设计稿风格里站在海边回眸', characters: ['xiaoyu'], scene: sceneId }, libNow)
+assert.equal(normal1b.refs.filter((e) => e.category === 'characters').length, 1, '「风格里」不误判场景设计稿')
+const normal1c = composeDraw({ prompt: '她站在海边，画一张场景设计稿', characters: ['xiaoyu'], scene: sceneId }, libNow)
+assert.equal(normal1c.refs.filter((e) => e.category === 'characters').length, 1, '带人称动作不误判场景设计稿')
+const normal2 = composeDraw({ prompt: '服装设计稿：礼服，背景是无人岛场景', outfits: ['dark_tide'], scene: sceneId }, libNow)
+assert.equal(normal2.refs.filter((e) => e.category === 'scenes').length, 0, '开头为服装设计稿时不挂场景')
+assert.ok(normal2.prompt.includes('不引入任何场景参考'))
 // 精确 brief 跳过自动参考加载
 assert.equal(composeDraw({ prompt: '小鱼在海边' }, all, { exactBrief: true }).refImages.length, 0)
 const styled = composeDraw({ prompt: '海边', characters: ['xiaoyu'] }, all, { directorStyle: 'kubrick', artStyle: 'shinkai' })
