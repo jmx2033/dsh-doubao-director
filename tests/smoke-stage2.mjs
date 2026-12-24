@@ -92,6 +92,39 @@ assert.equal(closeIfIdle(60000), false, '无凭据不杀')
 assert.equal(killed.length, 0)
 assert.equal(isOwnedByPlugin(), false)
 
+// --- 测试 4d：次级凭据（命令行端口标记）→ 认领并允许超期关闭；标记不符绝不杀 ---
+killed = []
+__setRuntimeHooksForTest({
+  ensure: async () => {},
+  procCreationDate: () => '',
+  procCommandLine: () => 'D:\\Doubao\\app\\Doubao.exe --remote-debugging-port=9225',
+  kill: (pid) => { killed.push(pid); return true },
+})
+__setOwnedForTest(54321, '', 120000, 9225)
+assert.equal(isOwnedByPlugin(), true, '端口标记可认领 owned')
+assert.equal(closeIfIdle(60000), true, '次级凭据核验通过→超期关')
+assert.equal(killed.length, 1)
+killed = []
+__setRuntimeHooksForTest({
+  ensure: async () => {},
+  procCreationDate: () => '',
+  procCommandLine: () => 'D:\\Doubao\\app\\Doubao.exe --remote-debugging-port=9333',
+  kill: (pid) => { killed.push(pid); return true },
+})
+__setOwnedForTest(54321, '', 120000, 9225)
+assert.equal(closeIfIdle(60000), false, '端口标记不符不杀')
+assert.equal(killed.length, 0)
+// 相邻端口前缀碰撞：9225 不得命中 92250
+__setRuntimeHooksForTest({
+  ensure: async () => {},
+  procCreationDate: () => '',
+  procCommandLine: () => 'D:\\Doubao\\app\\Doubao.exe --remote-debugging-port=92250',
+  kill: (pid) => { killed.push(pid); return true },
+})
+__setOwnedForTest(54321, '', 120000, 9225)
+assert.equal(closeIfIdle(60000), false, '相邻端口前缀碰撞不杀')
+assert.equal(killed.length, 0)
+
 // --- 测试 5：activeCalls>0 时拒绝关闭（即使已超期）---
 killed = []
 __setOwnedForTest(12345, '2026-01-01T00:00:00Z', 120000) // 已超期
