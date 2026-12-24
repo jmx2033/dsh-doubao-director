@@ -22,6 +22,8 @@ const e = lib.saveEntry('characters', { id: 'xiaoyu', name: '小鱼', aliases: [
 assert.equal(e.id, 'xiaoyu')
 assert.equal(e.name, '小鱼')
 lib.addImages('characters', 'xiaoyu', [{ name: 'front.png', data: Buffer.from('fake-png') }])
+lib.saveEntry('outfits', { id: 'dark_tide', name: '暗潮', description: '蓝色礼服' })
+lib.addImages('outfits', 'dark_tide', [{ name: 'outfit.png', data: Buffer.from('fake-png') }])
 let all = lib.scanAll()
 assert.equal(all.characters.length, 1)
 assert.equal(all.characters[0].cover, 'front.png')
@@ -96,6 +98,12 @@ assert.equal(normal1c.refs.filter((e) => e.category === 'characters').length, 1,
 const normal2 = composeDraw({ prompt: '服装设计稿：礼服，背景是无人岛场景', outfits: ['dark_tide'], scene: sceneId }, libNow)
 assert.equal(normal2.refs.filter((e) => e.category === 'scenes').length, 0, '开头为服装设计稿时不挂场景')
 assert.ok(normal2.prompt.includes('不引入任何场景参考'))
+// 否定/纠正语句不触发设计稿过滤
+const neg1 = composeDraw({ prompt: '不是场景设计稿，而是少女站在海边回眸', characters: ['xiaoyu'], outfits: ['dark_tide'], scene: sceneId }, libNow)
+assert.equal(neg1.refs.filter((e) => e.category === 'characters' || e.category === 'outfits').length, 2, '否定场景设计稿不丢人物/服装')
+assert.ok(!neg1.prompt.includes('画面中无人'))
+const neg2 = composeDraw({ prompt: '请不要生成场景设计稿，画少女与灯塔', characters: ['xiaoyu'], scene: sceneId }, libNow)
+assert.equal(neg2.refs.filter((e) => e.category === 'characters').length, 1, '「不要生成场景设计稿」不丢人物')
 // 精确 brief 跳过自动参考加载
 assert.equal(composeDraw({ prompt: '小鱼在海边' }, all, { exactBrief: true }).refImages.length, 0)
 const styled = composeDraw({ prompt: '海边', characters: ['xiaoyu'] }, all, { directorStyle: 'kubrick', artStyle: 'shinkai' })
@@ -143,12 +151,13 @@ assert.ok(j.studioLibrary && j.options.directorStyles && j.options.artStyles, 's
 
 r = await call('POST', '/library/import', { category: 'scenes', id: 'no-such' })
 assert.equal(r.status, 400, '源库不存在的条目应明确报错')
+const outfitBefore = lib.scanAll().outfits.length
 r = await call('POST', '/library/save', { category: 'outfits', name: '白裙', description: '白纱' })
 assert.equal(r.status, 200)
-assert.equal(JSON.parse(r.text).library.outfits.length, 1)
+assert.equal(JSON.parse(r.text).library.outfits.length, outfitBefore + 1)
 r = await call('POST', '/library/delete', { category: 'outfits', id: '白裙' })
 assert.equal(r.status, 200)
-assert.equal(JSON.parse(r.text).library.outfits.length, 0)
+assert.equal(JSON.parse(r.text).library.outfits.length, outfitBefore)
 r = await call('GET', '/library/file?c=characters&id=xiaoyu&f=front.png')
 assert.equal(r.status, 200, 'file: ' + r.text)
 assert.equal(Buffer.from(r.text).toString('utf8'), 'fake-png')
