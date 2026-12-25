@@ -6,4 +6,5 @@ node_modules/
 tests/diag-*
 .diag-tmp/
 .doubao-director-refs/
+tests/batch100.mjs
 .env
