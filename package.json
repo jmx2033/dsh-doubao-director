@@ -42,7 +42,7 @@
   },
   "license": "MIT",
   "scripts": {
-    "test": "node tests/smoke.mjs && node tests/smoke-stage1.mjs && node tests/smoke-stage2.mjs && node tests/smoke-stage3.mjs && node tests/smoke-stage4.mjs && node tests/smoke-stage5.mjs && node tests/smoke-stage8.mjs && node tests/smoke-client.mjs && node tests/smoke-aspect.mjs && node tests/smoke-anchor.mjs && node tests/smoke-ui.mjs && node tests/smoke-perceptual.mjs",
+    "test": "node tests/smoke.mjs && node tests/smoke-stage1.mjs && node tests/smoke-stage2.mjs && node tests/smoke-stage3.mjs && node tests/smoke-stage4.mjs && node tests/smoke-stage5.mjs && node tests/smoke-stage8.mjs && node tests/smoke-client.mjs && node tests/smoke-aspect.mjs && node tests/smoke-anchor.mjs && node tests/smoke-ui.mjs && node tests/smoke-perceptual.mjs && node tests/smoke-batch.mjs",
     "check": "node --check lib/store.js && node --check lib/index.js && node --check lib/client.js"
   }
 }

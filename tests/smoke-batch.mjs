@@ -1,0 +1,85 @@
+/** 批量搭配计划：确定性切片、不重复、容量与种子边界 */
+import assert from 'node:assert/strict'
+import { mkdtempSync, rmSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+const tmpHome = mkdtempSync(path.join(os.tmpdir(), 'dd-batch-'))
+process.env.DSH_HOME = tmpHome
+import { buildBatchPlans } from '../lib/index.js'
+import { scanAll } from '../lib/library.js'
+
+const lib = scanAll()
+const fakeLib = {
+  outfits: Array.from({ length: 10 }, (_, i) => ({ id: 'o' + i, name: '服饰' + i })),
+  scenes: Array.from({ length: 10 }, (_, i) => ({ id: 's' + i, name: '场景' + i })),
+}
+
+// 分段串联同 seed 无重复
+const seen = new Set()
+for (let off = 0; off < 100; off += 10) {
+  const plans = buildBatchPlans(10, 20261225, fakeLib, off)
+  assert.equal(plans.length, 10)
+  for (const p of plans) {
+    const key = `${p.art}::${p.outfit.id}::${p.scene.id}`
+    assert.ok(!seen.has(key), `chunk offset=${off} 出现重复搭配 ${key}`)
+    seen.add(key)
+  }
+}
+assert.equal(seen.size, 100)
+
+// seed=0 不被吞
+assert.notDeepEqual(buildBatchPlans(1, 0, fakeLib, 0), buildBatchPlans(1, 1, fakeLib, 0))
+// 容量越界与空库明确报错
+assert.throws(() => buildBatchPlans(1, 1, { outfits: [], scenes: [] }, 0), /可用搭配仅 0 组/)
+assert.throws(() => buildBatchPlans(1, 1, fakeLib, 1600), /越界/)
+// 触线服饰被排除
+assert.ok(buildBatchPlans(50, 1, { outfits: [{ id: 'dark_tide', name: '暗潮' }, { id: 'ok', name: '普通' }], scenes: fakeLib.scenes }, 0)
+  .every((p) => p.outfit.id === 'ok'))
+
+// 真实工具注册黑盒测试：不连 CDP，验证参数校验与工具注册
+const tools = new Map()
+const ctx = {
+  tools: { register: (def) => { tools.set(def.name, def); return () => {} } },
+  effect: (fn) => { try { fn() } catch {} return () => {} },
+  get: () => undefined,
+  logger: () => ({ info() {}, warn() {}, error() {} }),
+  systemPrompt: { context: () => () => {} },
+  webServer: { register: () => () => {} },
+}
+const { apply } = await import('../lib/index.js')
+apply(ctx)
+const batch = tools.get('doubao_batch_draw')
+assert.ok(batch, 'doubao_batch_draw 已注册')
+assert.equal(batch.parameters.properties.count.maximum, 10)
+const badChar = await batch.execute({ count: 1, character: 'not_exist_xyz' }, {})
+assert.equal(badChar.ok, false)
+assert.match(badChar.message, /人物条目不存在/)
+const cap = await batch.execute({ count: 99, character: 'not_exist_xyz' }, {})
+assert.equal(cap.ok, false)
+assert.match(cap.message, /人物条目不存在/, 'count>10 先被截断，不抛异常')
+
+// 队列内原子预留 + 失败回滚不低估并发计数
+const { reserveToday, bumpToday, todayCountBypassHistory } = await import('../lib/store.js')
+const queue = (() => {
+  let tail = Promise.resolve()
+  return (fn) => { const p = tail.then(fn, fn); tail = p.catch(() => {}); return p }
+})()
+let countOk = 0
+const limit = 1
+async function attempt(fail) {
+  return queue(async () => {
+    if (!reserveToday('doubao_draw', limit)) return 'rejected'
+    try {
+      if (fail) { bumpToday('doubao_draw', -1); return 'rolled_back' }
+      countOk++; return 'ok'
+    } catch (e) { bumpToday('doubao_draw', -1); return 'rolled_back' }
+  })
+}
+bumpToday('doubao_draw', -todayCountBypassHistory('doubao_draw'))
+const results = await Promise.all([attempt(true), attempt(false), attempt(false)])
+assert.equal(results[0], 'rolled_back')
+assert.equal(results.filter((x) => x === 'ok').length, 1, '回滚后仅一笔成功')
+assert.equal(results.filter((x) => x === 'rejected').length, 1, '第二笔成功占满 limit=1')
+
+rmSync(tmpHome, { recursive: true, force: true })
+console.log('批量计划测试通过')
