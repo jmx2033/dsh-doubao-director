@@ -5,4 +5,5 @@ node_modules/
 .trash/
 tests/diag-*
 .diag-tmp/
+.doubao-director-refs/
 .env
