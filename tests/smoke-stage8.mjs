@@ -77,7 +77,6 @@ const fourDirective = buildDirective(1, '挥手', { directorStyle: 'kubrick', ar
 assert.match(fourDirective, /【静态画风锚定】保持参考图/)
 assert.match(fourDirective, /【导演风格 · kubrick 静态构图\/光线节选】/)
 assert.ok(!fourDirective.includes('整张纸固定 4 格') && !fourDirective.includes('规则矩形分格'), '四格原文不进视频指令')
-const { guideText } = await import('../lib/prompt.js')
 const memeGuide = guideText({ enabled: true, directorStyle: 'wong_kar_wai', artStyle: 'anime_meme' })
 assert.ok(!memeGuide.includes('透明底 + 人物外轮廓'), '系统提示不注入静态贴纸原文')
 assert.match(memeGuide, /静态画格风格（仅用于 doubao_draw/)
