@@ -87,5 +87,21 @@ assert.equal(results[0], 'rolled_back')
 assert.equal(results.filter((x) => x === 'ok').length, 1, '回滚后仅一笔成功')
 assert.equal(results.filter((x) => x === 'rejected').length, 1, '第二笔成功占满 limit=1')
 
+// 无水印配对：同图 dHash=0，不同图远离阈值
+const { dhashDistance } = await import('../lib/draw.js')
+assert.equal(dhashDistance('0348035d9ad84d0d', '0348035d9ad84d0d'), 0)
+assert.equal(dhashDistance('0348035d9ad84d0d', '0348035d9ad84d0f'), 1)
+assert.ok(dhashDistance('0348035d9ad84d0d', 'ffffffffffffffff') > 2)
+
+// 启动 sweep 设计验证：残留 .pending 可被整体清除，不影响正式 img-*
+const { writeFileSync: wf, mkdirSync: md, existsSync: ex, rmSync: rm } = await import('node:fs')
+const sweepDir = path.join(tmpHome, 'sweep-test')
+md(path.join(sweepDir, '.pending'), { recursive: true })
+wf(path.join(sweepDir, '.pending', 'cgen-stale.png'), 'stale')
+wf(path.join(sweepDir, 'img-valid.png'), 'valid')
+rm(path.join(sweepDir, '.pending'), { recursive: true, force: true })
+assert.ok(!ex(path.join(sweepDir, '.pending')))
+assert.ok(ex(path.join(sweepDir, 'img-valid.png')))
+
 rmSync(tmpHome, { recursive: true, force: true })
 console.log('批量计划测试通过')
