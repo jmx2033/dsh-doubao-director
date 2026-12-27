@@ -35,6 +35,12 @@ assert.throws(() => buildBatchPlans(1, 1, fakeLib, 1600), /越界/)
 // 触线服饰被排除
 assert.ok(buildBatchPlans(50, 1, { outfits: [{ id: 'dark_tide', name: '暗潮' }, { id: 'ok', name: '普通' }], scenes: fakeLib.scenes }, 0)
   .every((p) => p.outfit.id === 'ok'))
+// 主人/男装服饰被排除（避免把男装三视图当女装参考）
+assert.ok(buildBatchPlans(50, 1, { outfits: [
+  { id: 'shouye', name: '守夜', tags: ['2026-12-21 设定稿', '主人'] },
+  { id: 'yechao_changshan', name: '夜潮·中式长衫', tags: ['他', '男装'] },
+  { id: 'qipao', name: '淡青旗袍', tags: ['她自己的设计'] },
+], scenes: fakeLib.scenes }, 0).every((p) => p.outfit.id === 'qipao'))
 
 // 真实工具注册黑盒测试：不连 CDP，验证参数校验与工具注册
 const tools = new Map()
