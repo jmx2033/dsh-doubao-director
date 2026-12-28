@@ -103,5 +103,15 @@ rm(path.join(sweepDir, '.pending'), { recursive: true, force: true })
 assert.ok(!ex(path.join(sweepDir, '.pending')))
 assert.ok(ex(path.join(sweepDir, 'img-valid.png')))
 
+// 动作/场景相容过滤：教室排除跑跳但保留普通步行，晚礼服排除围巾/帽子
+const { pickCompatible } = await import('../lib/index.js')
+const pool = ['一边走一边把外套披到肩上', '在桥上慢跑经过', '把围巾向上一抛', '用指尖把帽檐轻轻压低一点', '一只手撑着桌面跃坐上去']
+assert.equal(pickCompatible(pool, '放学后的教室 月光', '晚潮·私', 0), '一边走一边把外套披到肩上')
+assert.notEqual(pickCompatible(pool, '放学后的教室 月光', '晚潮·私', 3), '一只手撑着桌面跃坐上去', '教室排除跃坐')
+assert.ok(!['把围巾向上一抛', '用指尖把帽檐轻轻压低一点'].includes(
+  pickCompatible(pool, '海边 午后暖阳', '潮生·夜 一字肩晚礼服', 2)))
+assert.notEqual(pickCompatible(pool, '秋天的芦苇荡 月光', '浮屿·剑仙', 1), '在桥上慢跑经过', '芦苇荡无桥，不选桥上动作')
+assert.equal(pickCompatible(pool, '绍兴·石拱桥 月光', '浮屿·剑仙', 1), '在桥上慢跑经过', '有桥场景可选桥上动作')
+
 rmSync(tmpHome, { recursive: true, force: true })
 console.log('批量计划测试通过')
